@@ -1,0 +1,125 @@
+Cybersecurity and Cryptography Complete Reference
+
+PART 1: INTRODUCTION TO CYBERSECURITY
+
+Cybersecurity protects computer systems networks and data from unauthorized access attacks and damage. The field has grown exponentially since the first computer viruses appeared in the 1970s. Modern organizations face thousands of attacks daily ranging from opportunistic malware to sophisticated nation state campaigns. The cybersecurity triad known as CIA triad comprises confidentiality protecting data from unauthorized access integrity ensuring data accuracy and completeness and availability guaranteeing timely access to data when needed.
+
+The threat landscape continuously evolves with new attack vectors emerging as technology advances. Zero day exploits target previously unknown vulnerabilities giving defenders zero days to prepare. Advanced persistent threats involve long term targeted campaigns where attackers maintain stealthy presence inside networks for months or years. Ransomware attacks encrypt victim data demanding payment for decryption keys causing billions in annual damages. Understanding these threats is essential for designing effective security controls.
+
+PART 2: AUTHENTICATION AND ACCESS CONTROL
+
+Authentication verifies user identity through factors including passwords biometrics or security tokens. Single factor authentication uses one type typically passwords but passwords alone prove insufficient against modern threats. Two factor authentication adds a second factor like SMS codes or authenticator apps significantly improving security. Multi factor authentication combines something you know like passwords something you have like security keys and something you are like fingerprints.
+
+Biometric authentication includes fingerprint scanners facial recognition iris scans voice recognition and even behavioral biometrics like typing patterns. While convenient biometrics have privacy implications and cannot be changed if compromised unlike passwords. Liveness detection prevents spoofing attacks using photos recordings or artificial fingerprints. Modern smartphones combine multiple biometric modalities for robust device security.
+
+Authorization determines what resources authenticated users can access based on permissions and roles. Role based access control assigns permissions to job functions rather than individuals simplifying management. Attribute based access control uses flexible policies evaluating user attributes resource attributes and environmental conditions. Mandatory access control enforces system wide policies that users cannot override used in high security government systems. Discretionary access control lets resource owners determine who can access their resources common in file systems.
+
+PART 3: ENCRYPTION FUNDAMENTALS
+
+Encryption transforms readable plaintext into unreadable ciphertext using mathematical algorithms and secret keys. Decryption reverses this process recovering the original plaintext. Modern encryption relies on computational hardness assumptions meaning breaking encryption requires solving mathematically difficult problems with current computers. The security of encryption depends entirely on key secrecy not algorithm secrecy following Kerckhoffs principle which states systems should remain secure even when attackers know the algorithms.
+
+Symmetric encryption uses the same key for both encryption and decryption requiring secure key distribution between parties. Advanced Encryption Standard AES is the most widely used symmetric cipher approved for classified government data. AES supports key sizes of 128 192 and 256 bits with AES 256 considered secure against brute force attacks even with quantum computers. AES operates on 128 bit blocks using substitution permutation networks with multiple rounds. The number of rounds depends on key size: 10 rounds for 128 bit keys 12 rounds for 192 bits and 14 rounds for 256 bits.
+
+Block cipher modes of operation determine how to encrypt messages longer than the block size. Electronic Codebook mode encrypts each block independently but reveals patterns in plaintext making it insecure for most applications. Cipher Block Chaining mode XORs each plaintext block with previous ciphertext before encryption requiring an initialization vector. Counter mode converts block cipher into stream cipher by encrypting successive counter values providing parallel encryption capability. Galois Counter Mode combines counter mode encryption with authentication providing both confidentiality and integrity.
+
+PART 4: ASYMMETRIC CRYPTOGRAPHY
+
+Asymmetric encryption uses different keys for encryption and decryption typically called public and private keys. The public key encrypts data but cannot decrypt it only the corresponding private key can decrypt. This eliminates the key distribution problem of symmetric encryption enabling secure communication between parties who have never met. Anyone can encrypt messages using the recipient's public key but only the recipient possessing the private key can decrypt them.
+
+RSA named after Rivest Shamir and Adleman was the first practical public key cryptosystem. RSA security relies on the difficulty of factoring the product of two large prime numbers. Key generation involves selecting two large primes multiplying them to get modulus n and computing appropriate public and private exponents. RSA with 2048 bit keys provides equivalent security to 112 bit symmetric keys while 4096 bit RSA provides 140 bit symmetric security. RSA encryption and decryption use modular exponentiation which becomes slow for large data leading to hybrid encryption systems.
+
+Elliptic Curve Cryptography ECC provides equivalent security to RSA with much smaller key sizes. A 256 bit ECC key provides comparable security to 3072 bit RSA making ECC preferable for constrained environments like mobile devices and IoT. ECC security relies on the elliptic curve discrete logarithm problem considered harder than integer factorization for equivalent key sizes. Many modern systems including TLS 1.3 and blockchain technologies use ECC extensively.
+
+Diffie Hellman key exchange enables two parties to establish a shared secret over insecure channels without prior key exchange. The mathematical security relies on the discrete logarithm problem. Both parties generate private keys and compute public values exchanged publicly then combine their private key with the other party's public value to derive identical shared secrets. This shared secret then derives symmetric encryption keys for the actual communication. Diffie Hellman forms the foundation of most secure internet protocols.
+
+PART 5: HASH FUNCTIONS AND DIGITAL SIGNATURES
+
+Cryptographic hash functions map arbitrary sized inputs to fixed sized outputs called digests or hashes with three essential properties. Preimage resistance means given a hash value finding any input that produces that hash should be computationally infeasible. Second preimage resistance means given an input finding a different input with the same hash should be infeasible. Collision resistance means finding any two distinct inputs with the same hash should be infeasible.
+
+SHA 256 from the SHA 2 family produces 256 bit hashes widely used in blockchain Bitcoin TLS certificates and password storage. SHA 3 the newest standard designed through public competition supports similar output sizes with different internal structure based on sponge construction. MD5 and SHA 1 are now considered broken with practical collision attacks demonstrated. Cryptographic hash functions should never be used for password storage without salting and key stretching like bcrypt or Argon2.
+
+Digital signatures provide authentication non repudiation and integrity for electronic documents. Signing involves hashing the message then encrypting the hash with the sender's private key. Verification involves decrypting the signature with the sender's public key and comparing to independently computed hash. Only the private key holder can create valid signatures but anyone with the public key can verify them. Digital signatures have legal standing equivalent to handwritten signatures in many jurisdictions through laws like ESIGN and eIDAS.
+
+Elliptic Curve Digital Signature Algorithm ECDSA is the most common signature scheme used in blockchain transactions software code signing and TLS certificates. Ed25519 a modern elliptic curve signature scheme provides better security and performance than ECDSA with simpler implementation preventing common side channel attacks. Post quantum signature schemes like CRYSTALS Dilithium and FALCON are being standardized for future quantum resistant systems.
+
+PART 6: NETWORK SECURITY PROTOCOLS
+
+Transport Layer Security TLS secures internet communications providing confidentiality integrity and authentication for web browsing email messaging and many other protocols. TLS 1.3 the latest version simplifies the handshake reducing latency and removing obsolete cryptographic algorithms. The TLS handshake negotiates cipher suites authenticates the server optionally client and establishes shared session keys. Certificate authorities issue X 509 certificates binding public keys to domain names enabling browser trust through certificate chains.
+
+SSL Stripping attacks downgrade HTTPS connections to HTTP enabling eavesdropping. HTTP Strict Transport Security HSTS forces browsers to always use HTTPS preventing these attacks. Certificate Transparency logs all issued certificates detect malicious or mistakenly issued certificates. Public Key Pinning historically pinned certificates but proved dangerous leading to adoption of Certificate Transparency instead.
+
+IPsec secures IP communications at the network layer operating transparently to upper layer protocols. Transport mode encrypts only packet payloads while tunnel mode encrypts entire packets for VPN applications. Internet Key Exchange IKE manages cryptographic keys and security associations between IPsec peers. IPsec commonly creates Virtual Private Networks connecting remote offices or enabling secure remote access.
+
+Secure Shell SSH provides encrypted remote command execution file transfer and port forwarding replacing insecure protocols like Telnet and FTP. SSH uses public key authentication for servers and optionally clients supporting various key types including RSA ECDSA and Ed25519. The SSH protocol includes subsystems for file transfer SFTP and secure copy SCP. Port forwarding through SSH creates encrypted tunnels for arbitrary TCP protocols.
+
+PART 7: WEB APPLICATION SECURITY
+
+Cross Site Scripting XSS injects malicious scripts into trusted websites executing in victim browsers. Reflected XSS occurs when untrusted data is immediately returned without sanitization. Stored XSS permanently stores malicious scripts on the target server. DOM based XSS manipulates the Document Object Model environment. Defense involves output encoding input validation and Content Security Policy headers preventing script execution from untrusted sources.
+
+SQL Injection manipulates database queries through unsanitized input potentially reading modifying or deleting data. Parameterized queries prepared statements completely prevent SQL injection by separating query structure from data. Input validation alone proves insufficient as attackers find ways to bypass filters. ORM frameworks provide some protection but raw queries still require care. Web application firewalls detect common injection patterns but should not replace proper coding practices.
+
+Cross Site Request Forgery CSRF tricks authenticated users into performing unwanted actions on web applications. The attack exploits how browsers automatically include authentication cookies with requests. Defense includes anti CSRF tokens embedded in forms verifying requests originate from legitimate sources. SameSite cookie attribute prevents cross origin requests from including cookies. Double submit cookies provide defense without server side state.
+
+Authentication vulnerabilities plague web applications with broken session management weak password policies and insecure password recovery. Multi factor authentication significantly reduces account takeover risk. Password managers encourage unique strong passwords for each site. Rate limiting prevents brute force attacks. Account lockout policies balance security against denial of service risks.
+
+PART 8: MALWARE AND EXPLOITS
+
+Viruses attach to legitimate programs replicating when those programs execute. The first computer viruses spread through floppy disks in the 1980s. Modern viruses rarely exist independently instead part of larger malware families. File infectors modify executable files while macro viruses infect office documents. Boot sector viruses were common in the floppy disk era. Antivirus software detects viruses through signature scanning heuristic analysis and behavioral monitoring.
+
+Worms self propagate across networks without user interaction exploiting vulnerabilities or using default credentials. The Morris worm of 1988 infected about 10 percent of internet computers causing significant disruption. The SQL Slammer worm of 2003 infected 75 thousand systems within ten minutes. WannaCry ransomware worm infected hundreds of thousands systems across 150 countries in 2017. Worm defense requires prompt patching network segmentation and least privilege access.
+
+Trojans masquerade as legitimate software hiding malicious functionality. Banking Trojans steal financial credentials. Remote Access Trojans provide backdoor access to infected systems. Information stealers extract passwords documents and cryptocurrency wallets. Trojans often distribute through email attachments fake software downloads and exploit kits. Users bear responsibility for verifying software sources and maintaining cautious computing practices.
+
+Ransomware encrypts victim files demanding payment for decryption. Modern ransomware groups operate as ransomware as a service providing infrastructure to affiliates. Double extortion threats leak stolen data if ransom unpaid targeting sensitive information. Healthcare organizations face particular vulnerability as attacks disrupt patient care. Ransomware defense includes offline backups network segmentation application whitelisting and user awareness training.
+
+PART 9: CRYPTOGRAPHIC PROTOCOLS AND APPLICATIONS
+
+Blockchain technology combines cryptographic hash functions digital signatures and consensus mechanisms creating distributed ledgers. Bitcoin introduced blockchain for peer to peer electronic cash without trusted intermediaries. Blocks containing batches of valid transactions chain together using cryptographic hashes making historical data tamper evident. Proof of work requires computational effort to add new blocks securing the network through economic incentives. Ethereum extends blockchain with smart contracts self executing programs with state stored on chain.
+
+End to end encryption ensures only communicating users can read messages preventing service providers from accessing plaintext. Signal Protocol combining double ratchet algorithm with prekeys provides forward secrecy and future secrecy. WhatsApp Signal and Google Messages all implement Signal Protocol for messaging. Matrix protocol and Telegram's MTProto provide alternative approaches to encrypted messaging. Metadata protection remains challenging as encryption conceals content but not communication patterns.
+
+Cryptocurrency wallets manage private keys for blockchain transactions. Hardware wallets keep keys offline protecting from remote attackers. Software wallets balance convenience against security depending on device compromise risk. Paper wallets print keys on paper for cold storage but require careful physical security. Multi signature wallets require multiple keys to authorize transactions protecting against single key compromise.
+
+Homomorphic encryption enables computation on encrypted data without decryption. Fully homomorphic encryption supports arbitrary computations but remains impractically slow. Partially homomorphic schemes support either addition or multiplication efficiently. Private information retrieval allows querying databases without revealing which record was requested. Secure multi party computation enables joint computation without revealing individual inputs to other participants.
+
+PART 10: INCIDENT RESPONSE AND FORENSICS
+
+Incident response plans outline procedures for detecting containing eradicating and recovering from security incidents. The NIST incident response lifecycle includes four phases: preparation detection and analysis containment eradication and recovery and post incident activity. Regular tabletop exercises test incident response effectiveness without live systems. Communication plans identify stakeholders requiring notification including legal counsel regulatory bodies and affected customers.
+
+Digital forensics preserves and analyzes evidence from computer systems for legal proceedings. The forensic process includes identification preservation collection examination analysis and presentation. Write blockers prevent modifying evidence during acquisition. Hash verification ensures evidence integrity throughout investigation. Chain of custody documents every person handling evidence and every operation performed.
+
+Memory forensics analyzes RAM contents recovering artifacts not stored on disk including running processes network connections and decryption keys. Volatility Framework provides comprehensive memory analysis capabilities. Live response collects volatile data before system shutdown. Malware reverse engineering determines malicious capabilities through static and dynamic analysis. Disassemblers and debuggers examine binary code revealing hidden functionality.
+
+Log analysis aggregates and correlates events identifying suspicious patterns. Security Information and Event Management SIEM systems collect logs from diverse sources enabling centralized monitoring. User and Entity Behavior Analytics UEBA uses machine learning to detect anomalous behavior. Time synchronization across systems proves essential for accurate correlation. Log retention policies balance storage costs against investigation requirements often regulated by compliance standards.
+
+PART 11: SECURITY ARCHITECTURE AND DESIGN
+
+Defense in depth layers security controls throughout systems ensuring no single failure compromises security. Perimeter security includes firewalls and intrusion prevention systems. Network security segments traffic with VLANs and software defined networking. Host security applies hardening configuration management and endpoint protection. Application security incorporates secure development practices and runtime protection. Data security adds encryption access controls and data loss prevention.
+
+Zero trust architecture assumes no implicit trust granting access based on continuous verification. Microsegmentation isolates workloads preventing lateral movement after compromise. BeyondCorp Google's implementation removes privileged corporate network access requiring device authentication for every request. Identity aware proxies enforce access policies without VPNs. Zero trust requires cultural shift from implicit network trust to explicit per request verification.
+
+Threat modeling identifies potential attacks early in system design. STRIDE categorizes threats as Spoofing Tampering Repudiation Information Disclosure Denial of Service and Elevation of Privilege. Attack trees diagram sequences of actions achieving attacker goals. Data flow diagrams trace trust boundaries where data crosses between trust levels. PASTA Process for Attack Simulation and Threat Analysis provides risk centric threat modeling.
+
+Security testing validates controls effectiveness before deployment. Static analysis examines source code for vulnerabilities without executing programs. Dynamic analysis tests running applications identifying runtime issues. Penetration testing simulates real attacks uncovering vulnerabilities in production systems. Bug bounty programs pay researchers for responsible vulnerability disclosure. Red team exercises evaluate full defensive capabilities including people processes and technology.
+
+PART 12: COMPLIANCE AND GOVERNANCE
+
+General Data Protection Regulation GDPR governs data protection and privacy across European Union and European Economic Area. GDPR applies to any organization processing EU resident data regardless of location. Rights include access rectification erasure and data portability. Breach notification requires reporting within 72 hours. Fines reach up to 20 million Euro or 4 percent of global annual revenue whichever is greater.
+
+Health Insurance Portability and Accountability Act HIPAA protects medical information in United States healthcare systems. Covered entities include healthcare providers health plans and healthcare clearinghouses. Business associates processing protected health information require agreements with covered entities. Privacy Rule governs permissible uses and disclosures. Security Rule specifies administrative physical and technical safeguards.
+
+Payment Card Industry Data Security Standard PCI DSS applies to organizations handling payment card data. Compliance levels depend on annual transaction volume. Requirements include firewall protection encryption of cardholder data vulnerability management access control and regular testing. Non compliance fines reach up to 100 thousand dollars monthly plus increased transaction fees and potential losing card acceptance privileges.
+
+Security frameworks provide structured approaches to managing security programs. NIST Cybersecurity Framework provides voluntary guidance based on existing standards. ISO 27001 specifies requirements for security management systems with certification available. COBIT focuses on governance and management objectives bridging business and IT security. Choosing appropriate frameworks depends on industry regulatory requirements and organizational objectives.
+
+PART 13: EMERGING TRENDS AND FUTURE DIRECTIONS
+
+Quantum computing threatens current public key cryptography using Shor's algorithm to factor integers and solve discrete logarithms exponentially faster. Grover's algorithm quantumly searches unsorted databases quadratically faster than classical computers reducing symmetric key security equivalent to halving key lengths. Post quantum cryptography develops algorithms resistant to quantum attacks. NIST standardization process selected CRYSTALS Kyber for key encapsulation and CRYSTALS Dilithium FALCON and SPHINCS for signatures.
+
+Artificial intelligence in cybersecurity enables automated threat detection and response at machine speed. Machine learning models detect novel malware variants without signatures. Natural language processing extracts indicators from unstructured threat intelligence. Automated response actions isolate compromised systems blocking attacks within milliseconds. Adversarial machine learning manipulates models through carefully crafted inputs challenging AI security. Attackers increasingly use AI for phishing generation and vulnerability discovery.
+
+Cloud security continues evolving as organizations migrate workloads from on premises data centers. Shared responsibility model divides security obligations between cloud provider and customer depending on service model. Infrastructure as code enables version controlled security configurations. Cloud security posture management identifies misconfigurations automatically. Cloud access security brokers provide visibility and control for software as a service applications. Serverless security requires new approaches as traditional host based controls disappear.
+
+Internet of Things security challenges arise from embedded devices lacking processing storage and power for traditional security controls. Default credentials cause widespread compromise enabling massive botnets like Mirai. Over the air updates remain difficult for many IoT devices leaving fielded devices permanently vulnerable. Edge computing distributes processing to device gateways creating new attack surfaces. Secure hardware elements and trusted execution environments protect keys and sensitive code on constrained devices.
+
+This complete reference demonstrates cybersecurity's breadth from cryptographic foundations to enterprise security management. Protecting modern information systems requires understanding all these areas and how they interconnect to provide defense against constantly evolving threats.

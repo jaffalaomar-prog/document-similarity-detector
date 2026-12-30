@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Document Similarity Detector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffe14a'/%3E%3Cg fill='none' stroke='%2315171c' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M7 20v-5a9 9 0 0 1 18 0v4M11.500 24v-9a4.500 4.500 0 0 1 9 0v9M16 15v11'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="bar">
+      <h1>Document Similarity Detector</h1>
+      <div class="actions">
+        <button id="samples" hidden>Show samples</button>
+        <button id="choose" class="primary">Choose .txt files</button>
+        <input id="files" type="file" accept=".txt,text/plain" multiple hidden>
+      </div>
+    </div>
+    <p id="finding">Compare a set of texts and see exactly which passages they share.</p>
+    <div id="prints" hidden>
+      <figure>
+        <figcaption id="card-a"></figcaption>
+        <div id="print-a"></div>
+        <p id="size-a"></p>
+      </figure>
+      <div class="verdict">
+        <p id="score"></p>
+        <p>similar</p>
+        <p id="shared"></p>
+        <button id="read" class="primary">Read side by side</button>
+      </div>
+      <figure>
+        <figcaption id="card-b"></figcaption>
+        <div id="print-b"></div>
+        <p id="size-b"></p>
+      </figure>
+    </div>
+    <div class="status">
+      <p id="status" role="status">Loading samples…</p>
+      <label for="k">Compare phrases of
+        <select id="k">
+          <option value="1">1 word</option>
+          <option value="2" selected>2 words</option>
+          <option value="3">3 words</option>
+          <option value="4">4 words</option>
+          <option value="5">5 words</option>
+        </select>
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <p id="error" class="error" role="alert" hidden></p>
+
+    <div id="results" hidden>
+      <div class="overview">
+        <section aria-labelledby="map-title">
+          <div class="section-head">
+            <h2 id="map-title">Every pair at a glance</h2>
+            <fieldset class="views">
+              <legend>View</legend>
+              <label><input type="radio" name="view" id="view-grid" value="grid" checked><span>Grid</span></label>
+              <label><input type="radio" name="view" id="view-links" value="links"><span>Links</span></label>
+            </fieldset>
+          </div>
+          <p class="hint" id="map-hint"></p>
+          <div id="map-scroll"><div id="map" role="group" aria-label="Similarity of every pair. The ranked list has the same results as text."></div></div>
+          <div id="links" role="group" aria-label="Documents joined by lines when they pass the threshold. The ranked list has the same results as text." hidden></div>
+          <div class="legend" aria-hidden="true"><span>0%</span><i id="ramp"></i><span>100% similar</span></div>
+        </section>
+
+        <section class="ranking" aria-labelledby="list-title">
+          <div class="section-head">
+            <h2 id="list-title">Most similar pairs</h2>
+            <button id="export" class="quiet">Export CSV</button>
+          </div>
+          <label class="threshold" for="min">
+            <span>Show pairs scoring at least</span> <output id="min-value" for="min">40%</output>
+            <input id="min" type="range" min="0" max="100" step="5" value="40">
+          </label>
+          <input id="find" type="search" placeholder="Find a document" aria-label="Find a document in the list" autocomplete="off">
+          <p id="count" class="hint" role="status"></p>
+          <ol id="list"></ol>
+        </section>
+      </div>
+
+      <section id="compare" aria-labelledby="compare-title" hidden>
+        <div class="compare-head">
+          <div>
+            <h2 id="compare-title"></h2>
+            <p id="compare-summary"></p>
+          </div>
+          <div class="tools">
+            <label for="sync"><input type="checkbox" id="sync"> Scroll together</label>
+            <div class="stepper" id="stepper">
+              <button id="prev" aria-label="Previous shared passage">←</button>
+              <span id="step" role="status"></span>
+              <button id="next" aria-label="Next shared passage">→</button>
+            </div>
+          </div>
+        </div>
+        <div class="papers">
+          <article><header><h3 id="name-a"></h3><p id="cover-a"></p></header><div class="paper" id="paper-a" role="region" tabindex="0"></div></article>
+          <svg id="ribbons" aria-hidden="true"></svg>
+          <article><header><h3 id="name-b"></h3><p id="cover-b"></p></header><div class="paper" id="paper-b" role="region" tabindex="0"></div></article>
+        </div>
+      </section>
+
+      <section class="how" aria-labelledby="how-title">
+        <h2 id="how-title">How the fingerprints work</h2>
+        <div>
+          <h3>Drawing a print</h3>
+          <p>Each print is one line that winds from the first word of the text, at the center, to the last word, at the edge. The ink breaks where a sentence ends. Yellow marks the passages that the other document shares.</p>
+        </div>
+        <div>
+          <h3>Scoring a pair</h3>
+          <p>Each text is lowercased, stripped of punctuation and common words such as “the”, then cut into overlapping phrases. The score is the number of phrases two documents share, divided by the number of different phrases they contain between them. This is called Jaccard similarity.</p>
+        </div>
+        <div>
+          <h3>Reading the result</h3>
+          <p>A high score means the wording matches. It does not prove plagiarism: quotes, templates and shared sources also match, and a careful paraphrase can score low. Read the passages before deciding.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="tip" hidden></div>
+  <div id="drop" hidden><p>Drop your .txt files to compare them</p></div>
+  <script src="app.js"></script>
+</body>
+</html>
